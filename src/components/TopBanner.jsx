@@ -2,13 +2,6 @@
 
 import React, { useState, useRef, useEffect } from "react";
 
-// TopBanner.jsx
-// - Responsive header with promo banner, top quick links, language selector, main nav
-// - Desktop: horizontal nav with dropdown menus that overlay (don't push content)
-// - Dropdowns open on click (not hover). Clicking outside or clicking the same title again closes it.
-// - Mobile: hamburger reveals a FULL-SCREEN overlay menu (position: fixed) that **overlays** page content
-//   — this prevents pushing content below the header. The overlay contains top quick links, TSHOP/MYTELKOMSEL,
-//   language selector, and main nav as accordions. Close with X or tapping outside (or hamburger again).
 
 const NAV = {
   "IndiHome": ["Beranda IndiHome", "Paket Add-On", "FAQ"],
@@ -87,7 +80,7 @@ export default function TopBanner() {
   };
 
   return (
-    <header className="w-full bg-[#f6f1f2]">
+    <header className="w-full bg-[#f6f1f2] top-0 z-100 sticky">
       <a
         href="https://www.telkomsel.com/shops/promo/berbagikebahagiaan?utm_source=wec&utm_medium=thematicbanner&utm_campaign=homepagenontsel"
         target="_blank"
@@ -135,7 +128,7 @@ export default function TopBanner() {
       </div>
 
 
-      <nav className="w-full bg-white shadow-sm" ref={navRef}>
+      <nav className="w-full bg-white shadow-sm " ref={navRef}>
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             <div className="flex items-center gap-6">
